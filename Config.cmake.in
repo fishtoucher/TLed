@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+
+set_and_check(TLED_QML_DIR "${PACKAGE_PREFIX_DIR}")
+
+include("${CMAKE_CURRENT_LIST_DIR}/TLedTargets.cmake")

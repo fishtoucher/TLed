@@ -1,0 +1,9 @@
+module TLed
+linktarget libtledplugin
+optional plugin libtledplugin
+classname TLedPlugin
+typeinfo libtled.qmltypes
+prefer :/qt/qml/TLed/
+TLed 1.0 TLed.qml
+depends QtQuick
+
