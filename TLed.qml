@@ -5,37 +5,38 @@ import TLed
 
 TLedAbstract{
     id: root
-    width: 3 * (2 * radius + 1)
+    width: 5 * (2 * radius + 1)
     height: width
 
     Rectangle {
         id: led
-        anchors.centerIn: parent
+        anchors.centerIn: root
 
         width: root.radius * 2 + 1
         height: width
-        radius: root.radius
-
+        radius: width
         color: root.color
 
+        antialiasing: true
+    }
 
-        Rectangle {
-            id: led_inner
-            anchors.centerIn: parent
+    Rectangle {
+        id: led_inner
+        anchors.centerIn: led
 
-            width: root.radius * 2 - 4
-            height: width
-            radius: root.radius - 2
+        width: root.radius * 2 - 4 + 1
+        height: width
+        radius: width
+        color: root.glowColor
 
-            color: root.color
-        }
+        antialiasing: true
     }
 
     Item {
         id: magiciane
         anchors.fill: parent
 
-        property var src: led
+        property var src: led_inner
         property string frag_url: "qrc:/shaders/led.frag.qsb"
 
         Item {
@@ -44,16 +45,17 @@ TLedAbstract{
             z:300
 
             ShaderEffectSource{
-                x: (Math.max(magiciane.width - magiciane.src.width, 0.0) + 0.5) / 2.0
-                y: (Math.max(magiciane.height - magiciane.src.height, 0.0) + 0.5) / 2.0
+                // anchors.centerIn: parent
+                x: parent.x + 50
+                y: parent.y
 
                 width: magiciane.src.width
                 height: magiciane.src.height
 
+
                 sourceItem: magiciane.src
-                samples: 16
-                antialiasing: true
-                smooth: true
+                hideSource: true
+                visible: true
             }
         }
 
@@ -62,9 +64,8 @@ TLedAbstract{
             anchors.fill: magiciane
 
             sourceItem: container
-            hideSource: true
-            visible: true
-            samples: 16
+            hideSource: false
+            visible: false
         }
 
         ShaderEffect {
@@ -79,8 +80,7 @@ TLedAbstract{
 
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
-            property real radius: 1
-            property int samples: 2
+            property int samples: 0.0625 * magiciane.src.width
 
             fragmentShader: magiciane.frag_url
         }
@@ -97,8 +97,7 @@ TLedAbstract{
 
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
-            property real radius: 2
-            property int samples: 4
+            property int samples: 0.125 * magiciane.src.width
 
             fragmentShader: magiciane.frag_url
         }
@@ -115,8 +114,7 @@ TLedAbstract{
 
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
-            property real radius: 5
-            property int samples: 8
+            property int samples: 0.25 * magiciane.src.width
 
             fragmentShader: magiciane.frag_url
         }
@@ -133,8 +131,7 @@ TLedAbstract{
 
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
-            property real radius: 10
-            property int samples: 16
+            property int samples: 0.5 * magiciane.src.width
 
             fragmentShader: magiciane.frag_url
         }
@@ -151,8 +148,7 @@ TLedAbstract{
 
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
-            property real radius: 20
-            property int samples: 32
+            property int samples: magiciane.src.width
 
             fragmentShader: magiciane.frag_url
         }
@@ -169,8 +165,7 @@ TLedAbstract{
 
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
-            property real radius: 40
-            property int samples: 64
+            property int samples: 2.0 * magiciane.src.width
 
             fragmentShader: magiciane.frag_url
         }

@@ -18,6 +18,17 @@ void TLedAbstract::setColor(const QColor &color) {
     }
 }
 
+QColor TLedAbstract::getGlowColor() const {
+    return m_glow_color;
+}
+
+void TLedAbstract::setGlowColor(const QColor &color) {
+    if (m_glow_color != color) {
+        m_glow_color = color;
+        emit glowColorChanged();
+    }
+}
+
 float TLedAbstract::getBrightness() const {
     return m_brightness;
 }
