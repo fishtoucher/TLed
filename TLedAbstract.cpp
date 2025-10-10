@@ -3,8 +3,15 @@
 #include <algorithm>
 
 TLedAbstract::TLedAbstract(QQuickItem *parent)
-    : QQuickItem(parent), m_color(Qt::red), m_brightness(0.5), m_radius(12) {
+    : QQuickItem(parent), m_base_color(Qt::red), m_color(Qt::red), m_brightness(0.0), m_radius(12) {
 
+    connect(this, &TLedAbstract::brightnessChanged, [&](){
+        setColor(adjustColorBrightness(m_brightness));
+    });
+
+    connect(this, &TLedAbstract::baseColorChanged, [&](){
+        setColor(adjustColorBrightness(m_brightness));
+    });
 }
 
 QColor TLedAbstract::getColor() const {
@@ -15,6 +22,17 @@ void TLedAbstract::setColor(const QColor &color) {
     if (m_color != color) {
         m_color = color;
         emit colorChanged();
+    }
+}
+
+QColor TLedAbstract::getBaseColor() const {
+    return m_base_color;
+}
+
+void TLedAbstract::setBaseColor(const QColor &color) {
+    if (m_base_color != color) {
+        m_base_color = color;
+        emit baseColorChanged();
     }
 }
 
@@ -55,5 +73,5 @@ void TLedAbstract::setRadius(const size_t radius) {
 QColor TLedAbstract::adjustColorBrightness(float brightness) {
     brightness = std::max(0.0f, std::min(brightness, 1.0f));
 
-    return m_color.lighter(100.0f * brightness + 50.0f);
+    return m_base_color.lighter(100.0f + brightness * 100.0f);
 }

@@ -5,12 +5,14 @@ import TLed
 
 TLedAbstract{
     id: root
-    width: 5 * (2 * radius + 1)
+    width: radius * 2 + 1
     height: width
+    clip: false
 
     Rectangle {
         id: led
         anchors.centerIn: root
+        z: led_inner.z + 1
 
         width: root.radius * 2 + 1
         height: width
@@ -34,7 +36,9 @@ TLedAbstract{
 
     Item {
         id: magiciane
-        anchors.fill: parent
+        anchors.centerIn: led_inner
+        width: 5 * led_inner.width
+        height: width
 
         property var src: led_inner
         property string frag_url: "qrc:/shaders/led.frag.qsb"
@@ -42,16 +46,12 @@ TLedAbstract{
         Item {
             id: container
             anchors.fill: magiciane
-            z:300
 
             ShaderEffectSource{
-                // anchors.centerIn: parent
-                x: parent.x + 50
-                y: parent.y
+                anchors.centerIn: parent
 
                 width: magiciane.src.width
                 height: magiciane.src.height
-
 
                 sourceItem: magiciane.src
                 hideSource: true
@@ -64,8 +64,9 @@ TLedAbstract{
             anchors.fill: magiciane
 
             sourceItem: container
-            hideSource: false
-            visible: false
+            hideSource: true
+            visible: true
+            opacity: root.brightness
         }
 
         ShaderEffect {
@@ -73,14 +74,14 @@ TLedAbstract{
 
             x: container.x
             y: container.y
-            z: -100
 
             width: magiciane.width
             height: magiciane.height
 
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
-            property int samples: 0.0625 * magiciane.src.width
+            property int samples: Math.max(1, 0.0625 * magiciane.src.width)
+            property real brightness: root.brightness
 
             fragmentShader: magiciane.frag_url
         }
@@ -90,7 +91,6 @@ TLedAbstract{
 
             x: container.x
             y: container.y
-            z: -101
 
             width: magiciane.width
             height: magiciane.height
@@ -98,6 +98,7 @@ TLedAbstract{
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
             property int samples: 0.125 * magiciane.src.width
+            property real brightness: root.brightness
 
             fragmentShader: magiciane.frag_url
         }
@@ -107,7 +108,6 @@ TLedAbstract{
 
             x: container.x
             y: container.y
-            z: -102
 
             width: magiciane.width
             height: magiciane.height
@@ -115,6 +115,7 @@ TLedAbstract{
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
             property int samples: 0.25 * magiciane.src.width
+            property real brightness: root.brightness
 
             fragmentShader: magiciane.frag_url
         }
@@ -124,7 +125,6 @@ TLedAbstract{
 
             x: container.x
             y: container.y
-            z: -103
 
             width: magiciane.width
             height: magiciane.height
@@ -132,6 +132,7 @@ TLedAbstract{
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
             property int samples: 0.5 * magiciane.src.width
+            property real brightness: root.brightness
 
             fragmentShader: magiciane.frag_url
         }
@@ -141,7 +142,6 @@ TLedAbstract{
 
             x: container.x
             y: container.y
-            z: -104
 
             width: magiciane.width
             height: magiciane.height
@@ -149,6 +149,7 @@ TLedAbstract{
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
             property int samples: magiciane.src.width
+            property real brightness: root.brightness
 
             fragmentShader: magiciane.frag_url
         }
@@ -158,7 +159,6 @@ TLedAbstract{
 
             x: container.x
             y: container.y
-            z: -105
 
             width: magiciane.width
             height: magiciane.height
@@ -166,6 +166,7 @@ TLedAbstract{
             property variant u_src: u_src
             property variant u_resolution: Qt.vector2d(u_src.width, u_src.height)
             property int samples: 2.0 * magiciane.src.width
+            property real brightness: root.brightness
 
             fragmentShader: magiciane.frag_url
         }
