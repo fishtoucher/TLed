@@ -2,9 +2,9 @@
 :toclevels: 3
 
 = Readme
-A simple and lively LED component built with QML.
 
 == Example
+A simple and lively LED component built with QML.
 
 image::./example.gif[]
 
