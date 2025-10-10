@@ -1,6 +1,0 @@
-<RCC>
-  <qresource prefix="/">
-    <file alias="/qt/qml/TLed">E:/Qt6/Projects/TLed/TLed</file>
-
-  </qresource>
-</RCC>
